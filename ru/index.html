@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Votifly.com/ru — Скачать Voltify v7.9 (Windows & Android)</title>
+  <link rel="icon" type="image/png" href="icon.png" />
+  <meta name="theme-color" content="#050505" />
+  <style>
+    :root {
+      --bg: #050505;
+      --surf: #0D0D10;
+      --surf2: #151519;
+      --line: rgba(255, 255, 255, 0.1);
+      --text: #FFFFFF;
+      --sub: #A1A1AA;
+      --muted: #6B6B76;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+
+    /* Top Navigation */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(20px);
+      background: rgba(5, 5, 5, 0.78);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-in {
+      max-width: 1120px; margin: 0 auto; padding: 14px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 11px;
+      text-decoration: none; color: #fff; font-weight: 800; font-size: 19px; letter-spacing: -0.02em;
+    }
+    .brand img {
+      width: 34px; height: 34px; border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.18); object-fit: cover;
+    }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a {
+      color: var(--sub); text-decoration: none; font-size: 14px; font-weight: 600; transition: color .18s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta {
+      background: #fff; color: #000 !important; padding: 8px 16px; border-radius: 999px;
+      font-weight: 800 !important; font-size: 13.5px !important; transition: transform .15s, opacity .15s;
+    }
+    .nav-cta:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* Glowing CREATOR badge */
+    @keyframes glowPulse {
+      0%, 100% { filter: drop-shadow(0 0 6px rgba(168,85,247,0.8)); }
+      50% { filter: drop-shadow(0 0 14px rgba(236,72,153,0.95)); }
+    }
+    .badge-creator {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 11px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+      color: #fff; background: linear-gradient(135deg, #9333EA, #EC4899, #06B6D4);
+      border: 1px solid rgba(255,255,255,0.35);
+      animation: glowPulse 2.4s ease-in-out infinite;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative; max-width: 1120px; margin: 0 auto;
+      padding: 72px 22px 56px; text-align: center;
+    }
+    .hero-blob {
+      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 860px; height: 420px; opacity: 0.42; pointer-events: none; z-index: 0;
+    }
+    .hero-in { position: relative; z-index: 2; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--line);
+      padding: 6px 8px 6px 14px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; color: var(--sub); margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(36px, 6.2vw, 66px); font-weight: 900; line-height: 1.04;
+      letter-spacing: -0.04em; margin-bottom: 20px;
+    }
+    .hero h1 .dim { color: var(--muted); }
+    .hero p {
+      max-width: 640px; margin: 0 auto 34px; font-size: clamp(15px, 2vw, 18px);
+      line-height: 1.6; color: var(--sub);
+    }
+
+    /* Download Buttons */
+    .dl-row {
+      display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .dl-btn {
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 15px 26px; border-radius: 16px; text-decoration: none;
+      font-weight: 800; font-size: 15.5px; transition: transform .16s, box-shadow .18s, background .18s;
+      min-width: 248px; justify-content: center;
+    }
+    .dl-btn.primary {
+      background: #FFFFFF; color: #050505;
+      box-shadow: 0 10px 30px rgba(255,255,255,0.16);
+    }
+    .dl-btn.primary:hover { transform: translateY(-2px); box-shadow: 0 16px 38px rgba(255,255,255,0.24); }
+    .dl-btn.secondary {
+      background: rgba(255,255,255,0.07); color: #FFFFFF;
+      border: 1px solid rgba(255,255,255,0.18); backdrop-filter: blur(12px);
+    }
+    .dl-btn.secondary:hover { background: rgba(255,255,255,0.13); transform: translateY(-2px); }
+    .dl-meta { font-size: 11.5px; font-weight: 600; opacity: 0.68; display: block; margin-top: 2px; text-align: left; }
+    .dl-sub { font-size: 12.5px; color: var(--muted); }
+
+    /* Interactive Preview Window */
+    .preview-wrap {
+      max-width: 920px; margin: 46px auto 0;
+      background: linear-gradient(180deg, rgba(22,22,27,0.92), rgba(10,10,13,0.96));
+      border: 1px solid rgba(255,255,255,0.14); border-radius: 24px;
+      padding: 18px; box-shadow: 0 30px 80px rgba(0,0,0,0.75);
+      text-align: left;
+    }
+    .pv-top {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 16px;
+    }
+    .pv-dots { display: flex; gap: 7px; }
+    .pv-dots i { width: 11px; height: 11px; border-radius: 50%; background: rgba(255,255,255,0.18); display: block; }
+    .pv-grid {
+      display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; align-items: stretch;
+    }
+    .pv-hero {
+      background: #0A0A0D; border: 1px solid var(--line); border-radius: 18px; padding: 20px;
+      display: flex; flex-direction: column; justify-content: space-between; min-height: 210px;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.12) 1px, transparent 1px);
+      background-size: 10px 10px;
+    }
+    .pv-tracks {
+      background: #0A0A0D; border: 1px solid var(--line); border-radius: 18px; padding: 14px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .pv-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 10px; border-radius: 12px; background: rgba(255,255,255,0.04);
+    }
+    .pv-row.active { background: rgba(255,255,255,0.11); border: 1px solid rgba(255,255,255,0.16); }
+    .pv-dock {
+      margin-top: 14px; background: rgba(255,255,255,0.06); border: 1px solid var(--line);
+      border-radius: 16px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+    .qual-tag {
+      font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 7px;
+      color: #FACC15; background: rgba(250,204,21,0.14); border: 1px solid rgba(250,204,21,0.4);
+    }
+
+    /* Sections */
+    .sec { max-width: 1120px; margin: 0 auto; padding: 64px 22px; }
+    .sec-title {
+      font-size: clamp(26px, 4vw, 38px); font-weight: 900; letter-spacing: -0.03em; margin-bottom: 10px;
+    }
+    .sec-sub { color: var(--sub); font-size: 15.5px; margin-bottom: 32px; max-width: 580px; }
+
+    .feat-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;
+    }
+    .feat {
+      background: var(--surf); border: 1px solid var(--line); border-radius: 20px; padding: 22px;
+      transition: border-color .2s, transform .2s;
+    }
+    .feat:hover { border-color: rgba(255,255,255,0.26); transform: translateY(-2px); }
+    .feat-ic {
+      width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center; margin-bottom: 14px;
+    }
+    .feat h3 { font-size: 17px; font-weight: 800; margin-bottom: 7px; }
+    .feat p { font-size: 13.8px; line-height: 1.55; color: var(--sub); }
+
+    /* Download Cards */
+    .plat-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px;
+    }
+    .plat-card {
+      background: var(--surf); border: 1px solid var(--line); border-radius: 22px; padding: 26px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+    }
+    .plat-card.featured { border-color: rgba(255,255,255,0.32); background: linear-gradient(180deg, #131318, #0B0B0E); }
+    .plat-list { list-style: none; display: flex; flex-direction: column; gap: 8px; color: var(--sub); font-size: 13.5px; }
+    .plat-list li::before { content: "✓ "; color: #fff; font-weight: 800; }
+
+    footer {
+      border-top: 1px solid var(--line); padding: 34px 22px; text-align: center;
+      color: var(--muted); font-size: 13px;
+    }
+
+    @media (max-width: 760px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+      .pv-grid { grid-template-columns: 1fr; }
+      .dl-btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#">
+      <img src="icon.png" alt="Voltify" />
+      <span>Voltify</span>
+    </a>
+    <div class="nav-links">
+      <a href="#features">Возможности</a>
+      <a href="#download">Скачать</a>
+      <a href="#changelog">Что нового</a>
+      <a class="nav-cta" href="#download">Скачать v7.9</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <canvas class="hero-blob" id="blobCv" width="860" height="420"></canvas>
+  <div class="hero-in">
+    <div class="hero-pill">
+      <span>Voltify v7.9 · FHD HiDPI</span>
+      <span class="badge-creator">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>
+        CREATOR
+      </span>
+    </div>
+
+    <h1>Музыка без границ.<br><span class="dim">Полные треки 320 kbps.</span></h1>
+    <p>
+      Быстрый музыкальный плеер с поиском по Spotify, SoundCloud, YouTube Music и Яндекс Музыке.
+      Живой автопоиск с первой буквы, 8D-аудио, плавающий мини-плеер, статистика и офлайн-кэш — на ПК и Android.
+    </p>
+
+    <div class="dl-row" id="heroDownloads">
+      <a class="dl-btn primary" id="btnWin" href="https://github.com/eadudda212-cmyk/pulsewave-music/releases/download/v7.9/Voltify-v7.9.exe" download="Voltify-v7.9.exe">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.55L10.35 4.5v7.9H3V5.55zm0 12.9l7.35 1.05v-7.1H3v6.05zm8.25 1.18L21 21v-8.6h-9.75v7.93zm0-15.26v7.93H21V3l-9.75 1.37z"/></svg>
+        <div>
+          Скачать для Windows
+          <span class="dl-meta">Voltify-v7.9.exe · 7.5 МБ · Win 10/11</span>
+        </div>
+      </a>
+      <a class="dl-btn secondary" id="btnAnd" href="https://github.com/eadudda212-cmyk/pulsewave-music/releases/download/v7.9/Voltify-v7.9.apk" download="Voltify-v7.9.apk">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.9 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.937 0 0 0-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67a.643.643 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+        <div>
+          Скачать для Android
+          <span class="dl-meta">Voltify-v7.9.apk · 1.4 МБ · Android 8+</span>
+        </div>
+      </a>
+    </div>
+    <div class="dl-sub">Бесплатно · Без рекламы · Работает напрямую без VPN и прокси</div>
+
+    <!-- Interactive Mockup Preview -->
+    <div class="preview-wrap">
+      <div class="pv-top">
+        <div class="pv-dots"><i></i><i></i><i></i></div>
+        <div style="font-size:12px;color:var(--sub);font-weight:700;">Voltify v7.9 · Monochrome Halftone UI</div>
+        <span class="qual-tag">HI-RES · 320k</span>
+      </div>
+      <div class="pv-grid">
+        <div class="pv-hero">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:11px;font-weight:800;letter-spacing:0.1em;color:var(--sub);">МОЯ ВОЛНА</span>
+            <span class="badge-creator" style="font-size:9.5px;padding:2px 8px;">CREATOR</span>
+          </div>
+          <div>
+            <div style="font-size:26px;font-weight:900;letter-spacing:-0.03em;margin-bottom:6px;">Слушай в полную длину</div>
+            <div style="font-size:13px;color:var(--sub);">Живой автопоиск, 5-полосный эквалайзер, 8D-аудио и синхронизированные тексты песен.</div>
+          </div>
+        </div>
+        <div class="pv-tracks">
+          <div style="font-size:11.5px;font-weight:800;color:var(--sub);padding:2px 4px;">АВТОПОИСК · LIVE</div>
+          <div class="pv-row active">
+            <div><div style="font-size:13.5px;font-weight:700;">Blinding Lights</div><div style="font-size:11.5px;color:var(--sub);">The Weeknd · 3:20</div></div>
+            <span class="qual-tag">320k</span>
+          </div>
+          <div class="pv-row">
+            <div><div style="font-size:13.5px;font-weight:700;">Starboy</div><div style="font-size:11.5px;color:var(--sub);">The Weeknd, Daft Punk · 3:50</div></div>
+            <span style="font-size:11px;color:var(--sub);">▶</span>
+          </div>
+          <div class="pv-row">
+            <div><div style="font-size:13.5px;font-weight:700;">Nightcall</div><div style="font-size:11.5px;color:var(--sub);">Kavinsky · 4:18</div></div>
+            <span style="font-size:11px;color:var(--sub);">▶</span>
+          </div>
+        </div>
+      </div>
+      <div class="pv-dock">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img src="icon.png" alt="" style="width:36px;height:36px;border-radius:9px;" />
+          <div>
+            <div style="font-size:13.5px;font-weight:800;">Blinding Lights</div>
+            <div style="font-size:11.5px;color:var(--sub);">The Weeknd · Мини-плеер готов</div>
+          </div>
+        </div>
+        <canvas id="vizDemo" width="220" height="26" style="opacity:0.85;"></canvas>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="qual-tag">HI-RES</span>
+          <span style="font-size:12px;color:var(--sub);font-weight:700;">01:42 / 03:20</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="sec" id="features">
+  <h2 class="sec-title">Всё, что нужно в одном плеере</h2>
+  <p class="sec-sub">Собрано на базе чистого монохромного дизайна с мощным аудио-движком и глубокой кастомизацией.</p>
+  <div class="feat-grid">
+    <div class="feat">
+      <div class="feat-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+      <h3>Полные песни 320 kbps & Hi-Res</h3>
+      <p>Никаких превью по 30 секунд. Выбор качества звука от экономии 128k до Lossless Hi-Res прямо в панели плеера.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg></div>
+      <h3>Живой автопоиск с первой буквы</h3>
+      <p>Начинаешь вводить название или артиста — треки со Spotify, SoundCloud, YouTube и Яндекс Музыки появляются сами.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><rect x="11" y="11" width="8" height="7" rx="1.5" fill="#fff"/></svg></div>
+      <h3>Плавающий мини-плеер и 8 тем</h3>
+      <p>Настраиваемый мини-плеер поверх интерфейса, 8 пресетов Мастерской, AMOLED, обои, вращающийся винил и Blur.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg></div>
+      <h3>8D-Аудио, Эквалайзер и DSP</h3>
+      <p>5-полосный эквалайзер, объёмное 8D-вращение, реверберация, бас-буст +6 дБ, нормализация, кроссфейд и таймер сна.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+      <h3>Статистика Wrapped и бейдж CREATOR</h3>
+      <p>График активности по дням недели, часы с музыкой, Топ артистов и треков, плюс светящийся неоновый бейдж профиля.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+      <h3>Без прокси + Авто-обход и Discord RPC</h3>
+      <p>Играет напрямую без VPN, поддерживает авто-прокси и свой HTTP/SOCKS5, офлайн-кэш, Discord Rich Presence и OBS-виджет.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="download" style="padding-top:20px;">
+  <h2 class="sec-title">Выбери свою платформу</h2>
+  <p class="sec-sub">Актуальная версия <b>Voltify v7.9 (Creator Edition)</b> — один файл, без установщиков и лишних программ.</p>
+  <div class="plat-grid">
+    <div class="plat-card featured">
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <span style="font-size:21px;font-weight:900;">Windows (ПК)</span>
+          <span class="qual-tag">v7.9 · 7.51 МБ</span>
+        </div>
+        <ul class="plat-list">
+          <li>Чёткий интерфейс FHD HiDPI (PerMonitorV2)</li>
+          <li>Discord Rich Presence и виджет для стримеров OBS</li>
+          <li>Встроенный аудио-прокси, локальный офлайн-кэш и MP3</li>
+          <li>Горячие клавиши и быстрый запуск в 1 клик</li>
+        </ul>
+      </div>
+      <a class="dl-btn primary" style="width:100%;" href="https://github.com/eadudda212-cmyk/pulsewave-music/releases/download/v7.9/Voltify-v7.9.exe" download="Voltify-v7.9.exe">Скачать Voltify-v7.9.exe</a>
+    </div>
+
+    <div class="plat-card">
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <span style="font-size:21px;font-weight:900;">Android (Телефон)</span>
+          <span class="qual-tag" style="color:#38BDF8;background:rgba(56,189,248,0.12);border-color:rgba(56,189,248,0.4);">v7.9 · 1.35 МБ</span>
+        </div>
+        <ul class="plat-list">
+          <li>Лёгкий APK для Android 8.0 и выше</li>
+          <li>Полные треки 320 kbps + офлайн-кэш в памяти телефона</li>
+          <li>Поддержка авто-прокси, мини-плеера и статистики</li>
+          <li>Обновляется поверх старой версии с сохранением аккаунта</li>
+        </ul>
+      </div>
+      <a class="dl-btn secondary" style="width:100%;" href="https://github.com/eadudda212-cmyk/pulsewave-music/releases/download/v7.9/Voltify-v7.9.apk" download="Voltify-v7.9.apk">Скачать Voltify-v7.9.apk</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="changelog" style="padding-top:10px;">
+  <div style="background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:24px;">
+    <div style="font-size:12px;font-weight:800;letter-spacing:0.08em;color:var(--sub);margin-bottom:8px;">ЧТО НОВОГО В VOLTIFY V7.9</div>
+    <ul class="plat-list">
+      <li>Сообщество GIF / MP4: выкладывай свои фоны и обложки в общий доступ и ставь чужие в 1 клик</li>
+      <li>Верхняя капсула живого поиска «Что включить?» с иконками платформ (Spotify / Яндекс / Все) и кнопкой Волны</li>
+      <li>Обновлённая панель плеера: круглая обложка с живым кольцом прогресса, онлайн-аватар и компактная капсула (Звук / EQ / Мини-плеер / Текст T)</li>
+      <li>Приватность и безопасность: PIN-блокировка (Ctrl+L), автоблокировка, режим Инкогнито, размытие обложек и очистка следов</li>
+      <li>Оверлей для ПК (компактное окно 430×148 поверх всех окон · Alt+O + Always On Top)</li>
+      <li>Мастерская: динамичные живые фоны (Северное сияние, Космос, Неоновый дождь, Аудио-волны) и загрузка своих GIF / MP4</li>
+      <li>Своя обложка плеера во время воспроизведения (загрузка картинки / GIF, Неоновый винил, Пульс-диск)</li>
+      <li>Выбор качества звука (Lossless Hi-Res / 320k / 192k / 128k) и кнопка переключения в панели плеера</li>
+      <li>Светящийся анимированный бейдж профиля: CREATOR, ADMIN, VIP, DEV</li>
+      <li>Новый раздел «Плеер и мини-плеер» с плавающим окном мини-плеера</li>
+      <li>Плавные 60 FPS ползунки перемотки и громкости с перетаскиванием мышью и пальцем</li>
+      <li>Полностью рабочая «Моя волна» и «Радио по треку» с бесконечной подгрузкой</li>
+      <li>Системный трей Windows: сворачивание в трей, меню управления по ПКМ, автозапуск и ярлык</li>
+      <li>Обновлённый главный экран в фирменном стиле Voltify и мастерская живых GIF/MP4-фонов</li>
+      <li>Живой автопоиск треков при вводе букв, скачивание MP3 в один клик и 320 kbps / Lossless</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  Voltify v7.9 · Creator Edition — музыкальный плеер для Windows и Android
+</footer>
+
+<script>
+  // Subtle animated halftone dot-blob in hero
+  (function () {
+    const cv = document.getElementById('blobCv');
+    if (!cv) return;
+    const ctx = cv.getContext('2d');
+    let t = 0;
+    function draw() {
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      const step = 14, cx = cv.width / 2, cy = cv.height * 0.48;
+      for (let y = 12; y < cv.height; y += step) {
+        for (let x = 12; x < cv.width; x += step) {
+          const dx = (x - cx) / 260, dy = (y - cy) / 140;
+          const d = Math.hypot(dx, dy);
+          const wave = Math.sin(dx * 3 + t) * 0.18 + Math.cos(dy * 3 - t * 0.8) * 0.18;
+          const r = Math.max(0, (1.05 - d + wave) * 2.8);
+          if (r > 0.35) {
+            ctx.fillStyle = `rgba(255,255,255,${Math.min(0.45, r * 0.16)})`;
+            ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+      }
+      t += 0.02;
+      requestAnimationFrame(draw);
+    }
+    draw();
+  })();
+
+  // Live visualizer demo in preview dock
+  (function () {
+    const cv = document.getElementById('vizDemo');
+    if (!cv) return;
+    const ctx = cv.getContext('2d');
+    let ph = 0;
+    function tick() {
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      const bars = 26, bw = 4, gap = 4.4;
+      for (let i = 0; i < bars; i++) {
+        const h = 4 + Math.abs(Math.sin(ph + i * 0.45) * Math.cos(ph * 0.7 + i * 0.2)) * 20;
+        ctx.fillStyle = 'rgba(255,255,255,0.82)';
+        ctx.fillRect(i * (bw + gap), (cv.height - h) / 2, bw, h);
+      }
+      ph += 0.09;
+      requestAnimationFrame(tick);
+    }
+    tick();
+  })();
+
+  // Highlight Android button automatically on mobile
+  if (/Android/i.test(navigator.userAgent)) {
+    const w = document.getElementById('btnWin'), a = document.getElementById('btnAnd');
+    if (w && a) {
+      w.classList.replace('primary', 'secondary');
+      a.classList.replace('secondary', 'primary');
+    }
+  }
+
+  // Always auto-sync to the latest GitHub Release (EXE + APK + version badge)
+  (async function () {
+    try {
+      const r = await fetch('https://api.github.com/repos/eadudda212-cmyk/pulsewave-music/releases/latest', { cache: 'no-store' });
+      if (!r.ok) return;
+      const rel = await r.json();
+      const tag = (rel.tag_name || '').trim();
+      const assets = rel.assets || [];
+      const exe = assets.find(x => /\.exe$/i.test(x.name || ''));
+      const apk = assets.find(x => /\.apk$/i.test(x.name || ''));
+      if (exe) {
+        document.querySelectorAll('a[href*=".exe"]').forEach(el => {
+          el.href = exe.browser_download_url;
+          el.setAttribute('download', exe.name);
+          if (el.textContent.includes('Voltify-v')) el.textContent = 'Скачать ' + exe.name;
+        });
+      }
+      if (apk) {
+        document.querySelectorAll('a[href*=".apk"]').forEach(el => {
+          el.href = apk.browser_download_url;
+          el.setAttribute('download', apk.name);
+          if (el.textContent.includes('Voltify-v')) el.textContent = 'Скачать ' + apk.name;
+        });
+      }
+      if (tag && /^v\d+/i.test(tag)) {
+        const verNum = tag.replace(/^v/i, '');
+        document.title = `Votifly.com/ru — Скачать Voltify ${tag} (Windows & Android)`;
+        document.querySelectorAll('.nav-cta, .hero-pill span, .dl-meta, .qual-tag, .sec-sub b, footer').forEach(el => {
+          el.textContent = el.textContent.replace(/v?\d+\.\d+/g, (m) => m.startsWith('v') ? ('v' + verNum) : verNum);
+        });
+        if (exe && exe.size) {
+          const mb = (exe.size / 1048576).toFixed(1);
+          const m = document.querySelector('#btnWin .dl-meta');
+          if (m) m.textContent = `${exe.name} · ${mb} МБ · Win 10/11`;
+        }
+        if (apk && apk.size) {
+          const mb = (apk.size / 1048576).toFixed(1);
+          const m = document.querySelector('#btnAnd .dl-meta');
+          if (m) m.textContent = `${apk.name} · ${mb} МБ · Android 8+`;
+        }
+      }
+    } catch {}
+  })();
+</script>
+</body>
+</html>
